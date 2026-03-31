@@ -1,0 +1,506 @@
+@use '../../styles/variables' as *;
+@use '../../styles/media' as *;
+
+// ── Breadcrumb ───────────────────────────────
+.breadcrumb {
+  background: $color-bg-gradient-end;
+  padding-block: 14px;
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+
+  nav {
+    font-family: $font-body;
+    font-size: 14px;
+    color: $color-gray;
+
+    a {
+      color: $color-gray;
+      transition: color 0.2s;
+      &:hover { color: $color-primary; }
+    }
+
+    span { margin-inline: 6px; }
+  }
+}
+
+// ── Layout ───────────────────────────────────
+.layout {
+  display: flex;
+  gap: 40px;
+  padding-block: 40px 80px;
+  position: relative;
+}
+
+// ── Sidebar ──────────────────────────────────
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+
+  // Mobile: slide-in drawer
+  @include max-lg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 280px;
+    background: $color-white;
+    z-index: 200;
+    padding: 24px;
+    overflow-y: auto;
+    transform: translateX(-110%);
+    transition: transform 0.3s ease;
+    box-shadow: 4px 0 20px rgba($color-dark, 0.15);
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 22px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+  }
+
+  &__close {
+    display: none;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba($color-dark, 0.2);
+    border-radius: 50%;
+    font-size: 14px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: $color-dark;
+
+    @include max-lg { display: flex; }
+  }
+}
+
+.filter_group {
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+  padding-bottom: 24px;
+
+  &__title {
+    font-family: $font-display;
+    font-size: 18px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+}
+
+.filter_list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter_item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-gray;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: color 0.2s, background 0.2s;
+
+  &:hover {
+    color: $color-primary;
+    background: $color-primary-light;
+  }
+
+  &--active {
+    color: $color-primary;
+    background: $color-primary-light;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__count {
+    font-size: 12px;
+    color: $color-gray;
+    background: rgba($color-dark, 0.08);
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+}
+
+.clear_btn {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba($color-dark, 0.2);
+  background: transparent;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+}
+
+// ── Content ──────────────────────────────────
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+// ── Toolbar ──────────────────────────────────
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+
+  &__left, &__right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+.filter_toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba($color-dark, 0.2);
+  background: transparent;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: $color-primary; }
+
+  @include lg { display: none; }
+}
+
+.result_count {
+  font-family: $font-body;
+  font-size: 14px;
+  color: $color-gray;
+
+  strong { color: $color-dark; }
+}
+
+.sort_label {
+  font-family: $font-body;
+  font-size: 14px;
+  color: $color-gray;
+}
+
+.sort_select {
+  padding: 8px 12px;
+  border: 1px solid rgba($color-dark, 0.2);
+  background: $color-white;
+  font-family: $font-body;
+  font-size: 14px;
+  color: $color-dark;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &:focus { border-color: $color-primary; }
+}
+
+.view_toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.view_btn,
+.view_btn--active {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba($color-dark, 0.2);
+  background: transparent;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.view_btn--active {
+  border-color: $color-primary;
+  color: $color-primary;
+}
+
+// ── Product Grid ─────────────────────────────
+.product_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+
+  @include md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &--list {
+    grid-template-columns: 1fr;
+
+    .card {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .card__img {
+      width: 200px;
+      flex-shrink: 0;
+      height: auto;
+    }
+  }
+}
+
+// ── Card ─────────────────────────────────────
+.card {
+  background: $color-white;
+  border: 1px solid rgba($color-dark, 0.1);
+  transition: box-shadow 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 6px 24px rgba($color-dark, 0.1);
+  }
+
+  &__img {
+    position: relative;
+    height: 200px;
+    background: $color-bg-gradient-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    overflow: hidden;
+  }
+
+  &__tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: $color-primary;
+    color: $color-white;
+    font-family: $font-body;
+    font-size: 10px;
+    font-weight: $font-weight-semibold;
+    padding: 3px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    .card:hover & { opacity: 1; }
+
+    button {
+      width: 30px;
+      height: 30px;
+      background: $color-white;
+      border: 1px solid rgba($color-dark, 0.15);
+      border-radius: 50%;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+
+      &:hover { border-color: $color-primary; }
+    }
+  }
+
+  &__body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__cat {
+    font-family: $font-body;
+    font-size: 11px;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__name {
+    display: block;
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    line-height: 1.4;
+    transition: color 0.2s;
+
+    &:hover { color: $color-primary; }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__reviews {
+    font-family: $font-body;
+    font-size: 12px;
+    color: $color-gray;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  &__price {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+  }
+
+  &__add {
+    padding: 7px 14px;
+    border: 1px solid $color-primary;
+    background: transparent;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.04em;
+
+    &:hover {
+      background: $color-primary;
+      color: $color-white;
+    }
+  }
+}
+
+// ── Stars ────────────────────────────────────
+.stars { font-size: 12px; }
+.star  { color: rgba($color-dark, 0.2); }
+.star--filled { color: $color-primary; }
+
+// ── Empty State ──────────────────────────────
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  span { font-size: 48px; }
+  p {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    color: $color-gray;
+  }
+
+  button {
+    padding: 10px 24px;
+    border: 1px solid $color-primary;
+    background: transparent;
+    font-family: $font-body;
+    font-size: 14px;
+    color: $color-primary;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover { background: $color-primary; color: $color-white; }
+  }
+}
+
+// ── Pagination ───────────────────────────────
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.page_btn {
+  min-width: 40px;
+  height: 40px;
+  padding-inline: 10px;
+  border: 1px solid rgba($color-dark, 0.2);
+  background: transparent;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &--active {
+    border-color: $color-primary;
+    background: $color-primary;
+    color: $color-white;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+// ── Mobile Overlay ───────────────────────────
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($color-dark, 0.4);
+  z-index: 199;
+
+  @include lg { display: none; }
+}

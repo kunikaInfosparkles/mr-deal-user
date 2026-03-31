@@ -1,0 +1,98 @@
+@use 'variables' as *;
+
+// ============================================
+// FLEX HELPERS
+// ============================================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+// ============================================
+// TYPOGRAPHY SHORTCUTS
+// ============================================
+@mixin heading-display($size: $font-size-xl) {
+  font-family: $font-display;
+  font-weight: $font-weight-medium;
+  font-size: $size;
+  letter-spacing: 0.01em;
+  color: $color-dark;
+}
+
+@mixin body-text($size: $font-size-base, $weight: $font-weight-regular) {
+  font-family: $font-body;
+  font-size: $size;
+  font-weight: $weight;
+  color: $color-gray;
+  letter-spacing: 0.01em;
+}
+
+// ============================================
+// BUTTON
+// ============================================
+@mixin btn-outline($color: $color-primary) {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 14px $spacing-md;
+  border: $border-width solid $color;
+  background: transparent;
+  color: $color;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+
+  &:hover {
+    background: $color;
+    color: $color-white;
+  }
+}
+
+// ============================================
+// CONTAINER
+// ============================================
+@mixin container {
+  width: 100%;
+  max-width: $container-width;
+  margin-inline: auto;
+  padding-inline: $spacing-md;
+}
+
+// ============================================
+// SECTION SPACING
+// ============================================
+@mixin section-padding {
+  padding-block: $spacing-3xl;
+}
+
+// ============================================
+// TRUNCATE
+// ============================================
+@mixin truncate($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -1,0 +1,16 @@
+@use '../../styles/variables' as *;
+@use '../../styles/media' as *;
+
+.form_inner_wide {
+  max-width: 540px !important;
+}
+
+.field_row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+
+  @include sm {
+    grid-template-columns: 1fr 1fr;
+  }
+}

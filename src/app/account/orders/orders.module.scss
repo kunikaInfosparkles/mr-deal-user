@@ -1,0 +1,175 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/media' as *;
+
+.orders {
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Filter Bar ───────────────────────────────
+// Figma: search(340px) + status(127px) + from(127px) + to(127px) + find(120px)
+.filter_bar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+  flex-wrap: wrap;
+}
+
+.filter_search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid $color-dark;
+  padding: 10px 14px;
+  flex: 1;
+  min-width: 200px;
+
+  &__icon { font-size: 15px; color: $color-dark; }
+
+  &__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    background: transparent;
+
+    &::placeholder { color: rgba($color-dark, 0.5); }
+  }
+}
+
+.filter_select {
+  border: 1px solid $color-dark;
+  padding: 10px 14px;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  min-width: 120px;
+
+  option { font-family: $font-body; }
+}
+
+.filter_date {
+  border: none;
+  outline: none;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  background: transparent;
+  width: 100%;
+}
+
+.find_btn {
+  padding: 10px 20px;
+  background: $color-primary;
+  color: $color-white;
+  border: none;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+  min-width: 80px;
+
+  &:hover { opacity: 0.88; }
+}
+
+// ── Table ────────────────────────────────────
+.table_wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  // ── Header row — dark bg, white text (exact Figma) ──
+  &__head {
+    background: $color-dark;
+
+    th {
+      padding: 6px 16px;
+      font-family: $font-body;
+      font-size: 14px;
+      font-weight: $font-weight-medium;
+      color: $color-white;
+      text-align: left;
+      white-space: nowrap;
+    }
+  }
+
+  // ── Data rows ──
+  &__row {
+    border-bottom: 1px solid rgba($color-dark, 0.06);
+    transition: background 0.15s;
+
+    &:hover { background: rgba($color-primary, 0.04); }
+
+    // alternating light tint (Figma: opacity 5% dark)
+    &--alt { background: rgba($color-dark, 0.03); }
+  }
+}
+
+.td {
+  padding: 10px 16px;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: #1e1e1e;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &__amount {
+    font-size: 16px;
+    color: $color-dark;
+  }
+}
+
+// ── Status Badge — pill, coloured bg (Figma spec) ──
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+// ── Action Button ────────────────────────────
+.action_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid $color-border;
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: $color-primary; }
+}
+
+// ── Empty ────────────────────────────────────
+.empty_row {
+  padding: 40px;
+  text-align: center;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  color: $color-gray;
+}

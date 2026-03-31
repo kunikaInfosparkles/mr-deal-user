@@ -1,0 +1,134 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/media' as *;
+
+.wishlist { display: flex; flex-direction: column; }
+
+.header_row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  padding: 6px 16px;
+  background: $color-dark;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: $color-white;
+
+  @include max-md { display: none; }
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid rgba($color-dark, 0.07);
+
+  @include md {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    align-items: center;
+  }
+
+  &--alt { background: rgba($color-dark, 0.025); }
+
+  &__product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__img {
+    width: 60px;
+    height: 60px;
+    background: $color-bg-gradient-end;
+    border: 1px solid rgba($color-dark, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  &__details { display: flex; flex-direction: column; gap: 2px; }
+
+  &__cat {
+    font-family: $font-body;
+    font-size: 11px;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__name {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+    text-decoration: none;
+    transition: color 0.2s;
+    &:hover { color: $color-primary; }
+  }
+
+  &__price {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.stock {
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: $font-weight-medium;
+
+  &--in  { color: #2a7a2a; }
+  &--out { color: #e03030; }
+}
+
+.cart_btn {
+  padding: 7px 14px;
+  border: 1px solid $color-primary;
+  background: transparent;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  &:hover { background: $color-primary; color: $color-white; }
+}
+
+.remove_btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba($color-dark, 0.15);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 11px;
+  color: $color-gray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  &:hover { border-color: #e03; color: #e03; }
+}
+
+.empty {
+  padding: 60px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  span { font-size: 48px; }
+  p { font-family: $font-body; font-size: $font-size-base; color: $color-gray; }
+}

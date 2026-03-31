@@ -1,0 +1,305 @@
+@use '../../styles/variables' as *;
+@use '../../styles/media' as *;
+
+.contact_page {
+  background: $color-bg;
+  padding-bottom: 80px;
+}
+
+// ── Hero Bar ─────────────────────────────────
+.hero_bar {
+  background: linear-gradient(to bottom, $color-bg-gradient-start, $color-bg-gradient-end);
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+  padding-block: 70px 60px;
+
+  &__eyebrow {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    letter-spacing: 0.01em;
+    margin-bottom: 16px;
+  }
+
+  &__sub {
+    font-family: $font-body;
+    font-size: $font-size-md;
+    color: $color-gray;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+}
+
+// ── Layout ───────────────────────────────────
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  padding-top: 60px;
+
+  @include lg { grid-template-columns: 380px 1fr; }
+}
+
+// ── Info Column ──────────────────────────────
+.info_col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__title {
+    font-family: $font-display;
+    font-size: 28px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    letter-spacing: 0.01em;
+  }
+
+  &__sub {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    color: $color-gray;
+    line-height: 1.6;
+    margin-top: -16px;
+  }
+}
+
+.contact_items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba($color-dark, 0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: $color-white;
+  }
+
+  &__title {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  &__line {
+    font-family: $font-body;
+    font-size: 14px;
+    color: $color-gray;
+    line-height: 1.6;
+  }
+}
+
+// ── Social ───────────────────────────────────
+.social {
+  &__label {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  &__links {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__link {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba($color-dark, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+
+    &:hover { border-color: $color-primary; color: $color-primary; }
+  }
+}
+
+// ── Map Placeholder ──────────────────────────
+.map_placeholder {
+  height: 180px;
+  background: $color-bg-gradient-end;
+  border: 1px solid rgba($color-dark, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: $color-primary; }
+
+  span { font-size: 36px; }
+
+  p {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+// ── Form Column ──────────────────────────────
+.form_col {
+  background: $color-white;
+  border: 1px solid rgba($color-dark, 0.1);
+  padding: 40px;
+
+  @include max-md { padding: 24px; }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 28px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+}
+
+// ── Form ─────────────────────────────────────
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form_row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+
+  @include sm { grid-template-columns: 1fr 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__label {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+    letter-spacing: 0.01em;
+  }
+
+  &__input, &__textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid rgba($color-dark, 0.2);
+    background: $color-bg;
+    font-family: $font-body;
+    font-size: $font-size-base;
+    color: $color-dark;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+
+    &::placeholder { color: rgba($color-dark, 0.35); }
+
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px $color-primary-light;
+    }
+  }
+}
+
+.submit_btn {
+  align-self: flex-start;
+  padding: 15px 32px;
+  background: $color-primary;
+  color: $color-white;
+  border: 1px solid $color-primary;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover { background: transparent; color: $color-primary; }
+}
+
+// ── Success ──────────────────────────────────
+.success {
+  text-align: center;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  &__icon { font-size: 56px; }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 32px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+  }
+
+  &__sub {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    color: $color-gray;
+    line-height: 1.6;
+    max-width: 340px;
+  }
+}
+
+.reset_btn {
+  padding: 12px 24px;
+  border: 1px solid $color-primary;
+  background: transparent;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover { background: $color-primary; color: $color-white; }
+}

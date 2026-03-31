@@ -1,0 +1,109 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/media' as *;
+
+.settings { display: flex; flex-direction: column; }
+
+.section {
+  padding: 24px 16px;
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+
+  &--danger {
+    background: rgba(224, 48, 48, 0.03);
+    border-top: 1px solid rgba(224, 48, 48, 0.15);
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 20px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    letter-spacing: 0.01em;
+    margin-bottom: 20px;
+  }
+}
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+
+.form_row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  @include sm { grid-template-columns: 1fr 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+  }
+
+  &__input {
+    padding: 11px 14px;
+    border: 1px solid rgba($color-dark, 0.2);
+    font-family: $font-body;
+    font-size: 14px;
+    color: $color-dark;
+    outline: none;
+    background: $color-bg;
+    transition: border-color 0.2s;
+
+    &:focus { border-color: $color-primary; box-shadow: 0 0 0 3px $color-primary-light; }
+    &::placeholder { color: rgba($color-dark, 0.35); }
+  }
+}
+
+.form_footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.save_btn {
+  padding: 11px 24px;
+  background: $color-primary;
+  color: $color-white;
+  border: 1px solid $color-primary;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  &:hover { background: transparent; color: $color-primary; }
+}
+
+.saved_msg {
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  color: #2a7a2a;
+}
+
+.danger_text {
+  font-family: $font-body;
+  font-size: 14px;
+  color: $color-gray;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.delete_btn {
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid #e03030;
+  color: #e03030;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  &:hover { background: #e03030; color: $color-white; }
+}

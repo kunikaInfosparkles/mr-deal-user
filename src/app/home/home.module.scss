@@ -1,0 +1,697 @@
+@use '../../styles/variables' as *;
+@use '../../styles/media' as *;
+
+// ════════════════════════════════════════════
+// SHARED
+// ════════════════════════════════════════════
+.section_title {
+  font-family: $font-display;
+  font-weight: $font-weight-medium;
+  font-size: clamp(32px, 5vw, 54px);
+  color: $color-dark;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.section_sub {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  color: $color-gray;
+  letter-spacing: 0.01em;
+  margin-top: 8px;
+}
+
+.section_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.center_btn {
+  display: flex;
+  justify-content: center;
+  margin-top: $spacing-2xl;
+}
+
+.arrow_icon {
+  font-size: 14px;
+}
+
+// ════════════════════════════════════════════
+// HERO
+// ════════════════════════════════════════════
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, $color-bg-gradient-start, $color-bg-gradient-end);
+  min-height: 640px;
+
+  &__watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: $font-display;
+    font-size: clamp(48px, 9vw, $font-size-stamp);
+    font-weight: $font-weight-regular;
+    color: $color-dark;
+    opacity: 0.08;
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.01em;
+    z-index: 0;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-block: 80px 60px;
+
+    @include lg {
+      flex-wrap: nowrap;
+      min-height: 580px;
+    }
+  }
+
+  &__copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: $font-weight-medium;
+    font-size: clamp(42px, 6vw, $font-size-hero);
+    color: $color-dark;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+
+  &__sub {
+    font-family: $font-body;
+    font-size: $font-size-md;
+    font-weight: $font-weight-regular;
+    color: $color-gray;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  &__cta {
+    margin-top: 10px;
+    text-decoration: none;
+  }
+
+  &__badge {
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    border: 1px solid $color-dark;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 20px;
+    animation: spin 10s linear infinite;
+
+    @include lg {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: spin 10s linear infinite;
+    }
+  }
+
+  &__badge_text {
+    font-family: $font-body;
+    font-size: 8px;
+    font-weight: $font-weight-medium;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
+  &__visual {
+    flex: 0 1 374px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  &__product_img {
+    // width: 247px;
+    // height: 493px;
+    // background: rgba($color-primary, 0.06);
+    // border-radius: 4px;
+    // display: flex;
+    // align-items: center;
+    // justify-content: center;
+    // font-size: 80px;
+    // position: relative;
+    // z-index: 1;
+    // box-shadow: 24px 0 56px rgba($color-dark, 0.3);
+  }
+
+  &__shadow {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 21px;
+    background: radial-gradient(ellipse at center, rgba($color-dark, 0.4) 0%, transparent 70%);
+    filter: blur(10px);
+    z-index: 0;
+  }
+
+  &__accent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 49.3%;
+    height: 300px;
+    background-color: $color-primary;
+    z-index: 0;
+
+    @include max-md {
+      display: none;
+    }
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// ════════════════════════════════════════════
+// CATEGORIES
+// ════════════════════════════════════════════
+.categories {
+  background: $color-bg;
+}
+
+.category_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: $spacing-xl;
+}
+
+.category_tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid rgba($color-dark, 0.2);
+  background: transparent;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+
+  &:hover, &:focus {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &__icon {
+    font-size: 18px;
+  }
+}
+
+// ════════════════════════════════════════════
+// PRODUCT GRID + CARD
+// ════════════════════════════════════════════
+.product_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+
+  @include md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include lg {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  background: $color-white;
+  border: 1px solid rgba($color-dark, 0.1);
+  transition: box-shadow 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba($color-dark, 0.12);
+  }
+
+  &__img_wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  &__img_placeholder {
+    width: 100%;
+    height: 100%;
+    background: $color-bg-gradient-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    transition: transform 0.3s ease;
+
+    .card:hover & {
+      transform: scale(1.04);
+    }
+  }
+
+  &__tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: $color-primary;
+    color: $color-white;
+    font-family: $font-body;
+    font-size: 11px;
+    font-weight: $font-weight-semibold;
+    padding: 3px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    .card:hover & {
+      opacity: 1;
+    }
+  }
+
+  &__wish {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba($color-dark, 0.2);
+    border-radius: 50%;
+    background: $color-white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+
+    &:hover {
+      color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  &__body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__name {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    line-height: 1.4;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__price {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+  }
+
+  &__add {
+    width: 30px;
+    height: 30px;
+    border: 1px solid $color-primary;
+    background: transparent;
+    color: $color-primary;
+    font-size: 20px;
+    font-weight: $font-weight-semibold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: $color-primary;
+      color: $color-white;
+    }
+  }
+}
+
+// ════════════════════════════════════════════
+// TOP SELLING
+// ════════════════════════════════════════════
+.top_selling {
+  background: $color-bg;
+}
+
+// ════════════════════════════════════════════
+// BEST DEALS
+// ════════════════════════════════════════════
+.deals {
+  background: $color-bg;
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__center {
+    margin-bottom: $spacing-xl;
+    text-align: center;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+
+    @include md {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+.carousel_btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid $color-dark;
+  border-radius: 50%;
+  background: rgba($color-white, 0.1);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    border-color: $color-primary;
+    background: $color-primary-light;
+  }
+
+  &--active {
+    border-color: $color-primary;
+    background: $color-primary-light;
+  }
+}
+
+.carousel_dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $color-dark;
+  opacity: 0.3;
+  cursor: pointer;
+
+  &--active {
+    background: $color-primary;
+    opacity: 1;
+  }
+}
+
+.deal_card {
+  border: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba($color-dark, 0.12);
+  }
+
+  &__img {
+    height: 260px;
+    background: $color-bg-gradient-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    position: relative;
+  }
+
+  &__tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: $color-dark;
+    color: $color-white;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: $font-weight-semibold;
+    padding: 4px 12px;
+    letter-spacing: 0.04em;
+  }
+
+  &__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__name {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+  }
+
+  &__prices {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__original {
+    font-family: $font-body;
+    font-size: 14px;
+    color: $color-gray;
+    text-decoration: line-through;
+  }
+
+  &__sale {
+    font-family: $font-body;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+  }
+
+  &__btn {
+    align-self: flex-start;
+    text-decoration: none;
+  }
+}
+
+// ════════════════════════════════════════════
+// TOP BRANDS
+// ════════════════════════════════════════════
+.brands {
+  background: $color-bg;
+
+  &__intro {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: $spacing-xl;
+    flex-wrap: wrap;
+  }
+
+  &__divider {
+    flex: 1;
+    height: 1px;
+    background: $color-border;
+    min-width: 80px;
+    margin-bottom: 12px;
+
+    @include max-md {
+      display: none;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-xl;
+
+    @include sm {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include lg {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+}
+
+.brand_logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid rgba($color-dark, 0.1);
+  transition: border-color 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &__icon {
+    font-size: 32px;
+  }
+
+  &__name {
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+}
+
+// ════════════════════════════════════════════
+// B2B JOIN US
+// ════════════════════════════════════════════
+.b2b {
+  background: $color-bg;
+
+  &__title {
+    text-transform: capitalize;
+    margin-bottom: 20px;
+  }
+
+  &__divider_top,
+  &__divider_bottom {
+    height: 1px;
+    background: $color-border;
+    margin-bottom: 30px;
+  }
+
+  &__divider_bottom {
+    margin-top: 30px;
+    margin-bottom: 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+
+    @include md {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: $spacing-xl;
+    border: 1px solid rgba($color-dark, 0.1);
+    text-align: center;
+    transition: box-shadow 0.25s;
+
+    &:hover {
+      box-shadow: 0 8px 32px rgba($color-dark, 0.1);
+    }
+  }
+
+  &__icon {
+    width: 60px;
+    height: 60px;
+    border: 1px solid $color-dark;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  &__card_body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__card_title {
+    font-family: $font-display;
+    font-size: 22px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    letter-spacing: 0.01em;
+  }
+
+  &__card_desc {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: $font-weight-regular;
+    color: $color-gray;
+    line-height: 1.6;
+  }
+
+  &__link {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    text-transform: uppercase;
+    text-decoration: underline;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-dark;
+    }
+  }
+}

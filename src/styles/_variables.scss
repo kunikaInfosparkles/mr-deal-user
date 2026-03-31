@@ -1,0 +1,57 @@
+// ============================================
+// COLORS
+// ============================================
+$color-primary:       #B57020;   // main brand orange-brown
+$color-primary-light: rgba(181, 112, 32, 0.1);
+$color-dark:          #25201A;   // dark brown-black
+$color-dark-30:       rgba(37, 32, 26, 0.3);
+$color-gray:          #706E6C;   // body text gray
+$color-bg:            #FEF9F4;   // warm cream background
+$color-bg-gradient-start: rgba(247, 241, 233, 0);
+$color-bg-gradient-end:   #F9E9D7;
+$color-white:         #ffffff;
+$color-topbar-bg:     #25201A;
+$color-border:        #25201A;
+
+// ============================================
+// TYPOGRAPHY
+// ============================================
+$font-display:  'Clash Display', sans-serif;
+$font-body:     'Poppins', sans-serif;
+
+$font-size-base:   16px;
+$font-size-sm:     14px;
+$font-size-xs:     12px;
+$font-size-md:     20px;
+$font-size-lg:     24px;
+$font-size-xl:     54px;
+$font-size-hero:   70px;
+$font-size-stamp:  128px;
+
+$font-weight-regular:   400;
+$font-weight-medium:    500;
+$font-weight-semibold:  600;
+
+// ============================================
+// SPACING
+// ============================================
+$spacing-xs:   8px;
+$spacing-sm:   12px;
+$spacing-md:   20px;
+$spacing-lg:   30px;
+$spacing-xl:   40px;
+$spacing-2xl:  50px;
+$spacing-3xl:  80px;
+$spacing-4xl:  100px;
+
+// ============================================
+// LAYOUT
+// ============================================
+$container-width:  1240px;
+$page-width:       1440px;
+
+// ============================================
+// BORDERS / RADIUS
+// ============================================
+$border-radius-pill: 30px;
+$border-width:       1px;

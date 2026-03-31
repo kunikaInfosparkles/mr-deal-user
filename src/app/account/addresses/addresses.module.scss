@@ -1,0 +1,214 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/media' as *;
+
+.addresses { display: flex; flex-direction: column; }
+
+.toolbar {
+  padding: 16px;
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.add_btn {
+  padding: 10px 20px;
+  background: $color-primary;
+  color: $color-white;
+  border: none;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  &:hover { opacity: 0.88; }
+}
+
+.cancel_btn {
+  padding: 10px 20px;
+  background: transparent;
+  color: $color-dark;
+  border: 1px solid rgba($color-dark, 0.2);
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  &:hover { border-color: $color-primary; color: $color-primary; }
+}
+
+// ── Add Form ─────────────────────────────────
+.add_form {
+  padding: 24px 16px;
+  border-bottom: 1px solid rgba($color-dark, 0.1);
+  background: $color-bg-gradient-end;
+
+  &__title {
+    font-family: $font-display;
+    font-size: 20px;
+    font-weight: $font-weight-medium;
+    color: $color-dark;
+    margin-bottom: 16px;
+  }
+}
+
+.form_grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+
+  @include md { grid-template-columns: 1fr 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+  }
+
+  &__input {
+    padding: 10px 14px;
+    border: 1px solid rgba($color-dark, 0.2);
+    font-family: $font-body;
+    font-size: 14px;
+    color: $color-dark;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus { border-color: $color-primary; }
+    &::placeholder { color: rgba($color-dark, 0.35); }
+  }
+}
+
+.form_actions {
+  display: flex;
+  gap: 12px;
+}
+
+// ── Cards ────────────────────────────────────
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.card {
+  padding: 0;
+  border-bottom: 1px solid rgba($color-dark, 0.08);
+}
+
+.card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+}
+
+// Figma: pink/salmon 26×26 square with trash icon
+.card__delete_wrap {
+  flex-shrink: 0;
+}
+
+.card__delete {
+  width: 26px;
+  height: 26px;
+  background: #fec0bd;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  // &:hover { background: darken(#fec0bd, 10%); }
+}
+
+.card__body {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card__info { display: flex; flex-direction: column; gap: 4px; }
+
+.card__label {
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card__name {
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: $font-weight-semibold;
+  color: $color-dark;
+}
+
+.card__line {
+  font-family: $font-body;
+  font-size: 14px;
+  color: $color-gray;
+}
+
+.card__actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+
+.default_badge {
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  color: #2a7a2a;
+  background: rgba(42, 122, 42, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.set_default_btn {
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+  background: none;
+  border: 1px solid $color-primary;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  &:hover { background: $color-primary; color: $color-white; }
+}
+
+.edit_btn {
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  background: none;
+  border: 1px solid rgba($color-dark, 0.2);
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  &:hover { border-color: $color-primary; color: $color-primary; }
+}
+
+// ── Empty ────────────────────────────────────
+.empty {
+  padding: 60px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  span { font-size: 40px; }
+  p { font-family: $font-body; font-size: $font-size-base; color: $color-gray; }
+}
