@@ -1,0 +1,254 @@
+@use '../../styles/variables' as *;
+@use '../../styles/media' as *;
+
+// ============================================
+// PRODUCT CARD
+// 295 × 448px — exact Figma spec
+// ============================================
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 295px;           // Figma card width
+  background: $color-white;
+  border: 1px solid rgba($color-dark, 0.12);
+  position: relative;
+  transition:
+    box-shadow 0.25s ease,
+    transform  0.25s ease;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba($color-dark, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+// ============================================
+// IMAGE BLOCK  (≈ 55% of 448px ≈ 247px tall)
+// ============================================
+
+.card__img_link {
+  display: block;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.card__img_wrap {
+  position: relative;
+  width: 100%;
+  // 247 / 295 = 83.7% — keeps aspect ratio fluid
+  padding-top: 83.7%;
+  background: $color-white;
+  overflow: hidden;
+}
+
+.card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;        // product image sits centred, no cropping
+  object-position: center;
+  padding: 16px;              // breathing room around the product
+  transition: transform 0.35s ease;
+
+  .card:hover & {
+    transform: scale(1.04);
+  }
+}
+
+.card__img_placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F2ED;
+}
+
+// ============================================
+// WISHLIST HEART  — top-right, no bg
+// ============================================
+
+.card__wish {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  background: rgba($color-white, 0.85);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba($color-dark, 0.45);
+  backdrop-filter: blur(4px);
+  transition: color 0.2s, background 0.2s, transform 0.2s;
+  z-index: 1;
+
+  &:hover {
+    color: $color-primary;
+    background: $color-white;
+    transform: scale(1.12);
+  }
+
+  // Filled / active state
+  &--active {
+    color: $color-primary;
+    background: $color-white;
+  }
+}
+
+// ============================================
+// BODY  (info block below image)
+// ============================================
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 12px 12px 12px;   // Figma: 12px all sides
+  flex: 1;
+}
+
+// ── Category label ────────────────────────────
+// "Cleaning" — orange-brown, SemiBold, small caps
+.card__category {
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;           // #B57020
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+// ── Product name ──────────────────────────────
+// "150M White Centrefeed Kitchen Roll"
+// Clash Display Medium, dark, 2-line clamp
+.card__name_link {
+  text-decoration: none;
+}
+
+.card__name {
+  font-family: $font-display;      // Clash Display
+  font-size: 17px;
+  font-weight: $font-weight-medium;
+  color: $color-dark;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  margin: 0 0 6px;
+  // Clamp to 2 lines
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+
+  .card__name_link:hover & {
+    color: $color-primary;
+  }
+}
+
+// ── Short description ─────────────────────────
+// "White Centrefeed Paper Towel 2 Ply 150 M"
+// Poppins Regular, gray, 1 line, ellipsis
+.card__desc {
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-regular;
+  color: $color-gray;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ============================================
+// FOOTER ROW  (prices + CTA)
+// Figma: prices left, button right, same baseline
+// ============================================
+
+.card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;           // push to bottom of card
+}
+
+// ── Prices stack ─────────────────────────────
+.card__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+// Original price — struck-through, small, gray
+// "€20.00"
+.card__original {
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-regular;
+  color: $color-gray;
+  text-decoration: line-through;
+  line-height: 1.3;
+}
+
+// Sale / current price — large, bold, dark
+// "€15.00"
+.card__price {
+  font-family: $font-body;
+  font-size: 20px;
+  font-weight: 700;
+  color: $color-dark;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+// ── Add to Cart button ────────────────────────
+// White bg, dark border, text + cart icon, no border-radius
+.card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: $color-white;
+  border: 1px solid $color-dark;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  color: $color-dark;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background 0.22s ease,
+    color      0.22s ease,
+    border-color 0.22s ease;
+
+  &:hover {
+    background: $color-dark;
+    color: $color-white;
+    border-color: $color-dark;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.card__cta_text {
+  line-height: 1;
+}
+
+.card__cta_icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}

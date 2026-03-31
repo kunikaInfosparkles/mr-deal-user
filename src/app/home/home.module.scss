@@ -11,6 +11,7 @@
   color: $color-dark;
   letter-spacing: 0.01em;
   line-height: 1.2;
+  text-align: center;
 }
 
 .section_sub {
@@ -283,31 +284,7 @@
     }
   }
 
-  &__tag {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: $color-primary;
-    color: $color-white;
-    font-family: $font-body;
-    font-size: 11px;
-    font-weight: $font-weight-semibold;
-    padding: 3px 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
 
-  &__overlay {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    opacity: 0;
-    transition: opacity 0.2s;
-
-    .card:hover & {
-      opacity: 1;
-    }
-  }
 
   &__wish {
     width: 32px;
@@ -469,7 +446,6 @@
 
   &__img {
     height: 260px;
-    background: $color-bg-gradient-end;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -498,32 +474,25 @@
   }
 
   &__name {
-    font-family: $font-body;
-    font-size: $font-size-base;
-    font-weight: $font-weight-semibold;
+    font-family: $font-display;
+    font-size: 32px;
+    font-weight: $font-weight-medium;
     color: $color-dark;
   }
 
-  &__prices {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  &__original {
+  &__description {
     font-family: $font-body;
-    font-size: 14px;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-regular;
     color: $color-gray;
-    text-decoration: line-through;
+    line-height: 1.4;
   }
-
-  &__sale {
-    font-family: $font-body;
-    font-size: $font-size-md;
-    font-weight: $font-weight-semibold;
-    color: $color-primary;
+  &__card_bottom{
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
   }
-
   &__btn {
     align-self: flex-start;
     text-decoration: none;
@@ -637,25 +606,17 @@
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: $spacing-xl;
-    border: 1px solid rgba($color-dark, 0.1);
+    padding: $spacing-md;
     text-align: center;
-    transition: box-shadow 0.25s;
-
-    &:hover {
-      box-shadow: 0 8px 32px rgba($color-dark, 0.1);
+    border-right: 1px solid $color-dark;
+    &:last-child {
+      border-right: none;
     }
   }
 
   &__icon {
     width: 60px;
     height: 60px;
-    border: 1px solid $color-dark;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
   }
 
   &__card_body {

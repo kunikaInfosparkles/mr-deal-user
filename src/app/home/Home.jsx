@@ -1,133 +1,108 @@
 import Link from 'next/link';
 import styles from './home.module.scss';
 import { image } from '@/lib/helpers';
+import ProductCard from '@/components/ProductCard';
 
 // ── Category data ────────────────────────────
 const categories = [
-  { id: 1, label: 'Cups',       icon: '☕' },
-  { id: 2, label: 'Plates',     icon: '🍽️' },
-  { id: 3, label: 'Bowls',      icon: '🥣' },
-  { id: 4, label: 'Cutlery',    icon: '🍴' },
-  { id: 5, label: 'Bags',       icon: '🛍️' },
-  { id: 6, label: 'Straws',     icon: '🥤' },
+  { id: 1, label: 'Cups', icon: '☕' },
+  { id: 2, label: 'Plates', icon: '🍽️' },
+  { id: 3, label: 'Bowls', icon: '🥣' },
+  { id: 4, label: 'Cutlery', icon: '🍴' },
+  { id: 5, label: 'Bags', icon: '🛍️' },
+  { id: 6, label: 'Straws', icon: '🥤' },
   { id: 7, label: 'Containers', icon: '📦' },
-  { id: 8, label: 'Wraps',      icon: '🌿' },
+  { id: 8, label: 'Wraps', icon: '🌿' },
 ];
 
 // ── Product card data ────────────────────────
 const featuredProducts = [
-  { id: 1, name: 'Compostable Paper Cup 8oz',   price: '$12.99', tag: 'New',  img: '/products/cup1.jpg' },
-  { id: 2, name: 'Biodegradable Bowl Set',       price: '$18.50', tag: 'Hot',  img: '/products/bowl1.jpg' },
-  { id: 3, name: 'Recycled Paper Plates x50',   price: '$9.99',  tag: null,   img: '/products/plate1.jpg' },
-  { id: 4, name: 'Bamboo Cutlery Kit',           price: '$14.99', tag: 'Sale', img: '/products/cutlery1.jpg' },
+  { id: 1, name: 'Compostable Paper Cup 8oz', price: '$12.99', tag: 'New', img: '/products/cup1.jpg' },
+  { id: 2, name: 'Biodegradable Bowl Set', price: '$18.50', tag: 'Hot', img: '/products/bowl1.jpg' },
+  { id: 3, name: 'Recycled Paper Plates x50', price: '$9.99', tag: null, img: '/products/plate1.jpg' },
+  { id: 4, name: 'Bamboo Cutlery Kit', price: '$14.99', tag: 'Sale', img: '/products/cutlery1.jpg' },
 ];
 
 const topSellingProducts = [
-  { id: 5, name: 'Eco Coffee Cup 12oz',          price: '$11.49', tag: null,   img: '/products/cup2.jpg' },
-  { id: 6, name: 'Sugarcane Bagasse Plates x30', price: '$7.99',  tag: 'Hot',  img: '/products/plate2.jpg' },
-  { id: 7, name: 'Kraft Paper Bags x20',         price: '$6.99',  tag: null,   img: '/products/bag1.jpg' },
-  { id: 8, name: 'PLA Drinking Straws x100',     price: '$4.99',  tag: 'Sale', img: '/products/straw1.jpg' },
-  { id: 9, name: 'Corn Starch Cutlery x50',      price: '$8.99',  tag: null,   img: '/products/cutlery2.jpg' },
-  { id: 10, name: 'Recycled Napkins x100',       price: '$3.99',  tag: null,   img: '/products/napkin1.jpg' },
-  { id: 11, name: 'Bamboo Lid 12oz',             price: '$5.49',  tag: null,   img: '/products/lid1.jpg' },
-  { id: 12, name: 'Wood Stirrers x200',          price: '$2.99',  tag: null,   img: '/products/stirrer1.jpg' },
+  { id: 5, name: 'Eco Coffee Cup 12oz', price: '$11.49', tag: null, img: '/products/cup2.jpg' },
+  { id: 6, name: 'Sugarcane Bagasse Plates x30', price: '$7.99', tag: 'Hot', img: '/products/plate2.jpg' },
+  { id: 7, name: 'Kraft Paper Bags x20', price: '$6.99', tag: null, img: '/products/bag1.jpg' },
+  { id: 8, name: 'PLA Drinking Straws x100', price: '$4.99', tag: 'Sale', img: '/products/straw1.jpg' },
+  { id: 9, name: 'Corn Starch Cutlery x50', price: '$8.99', tag: null, img: '/products/cutlery2.jpg' },
+  { id: 10, name: 'Recycled Napkins x100', price: '$3.99', tag: null, img: '/products/napkin1.jpg' },
+  { id: 11, name: 'Bamboo Lid 12oz', price: '$5.49', tag: null, img: '/products/lid1.jpg' },
+  { id: 12, name: 'Wood Stirrers x200', price: '$2.99', tag: null, img: '/products/stirrer1.jpg' },
 ];
 
 const deals = [
   {
     id: 1,
-    name: 'Bulk Pack: 200x Paper Cups',
+    name: 'Paper Bags',
     originalPrice: '$39.99',
-    salePrice:     '$24.99',
+    salePrice: '$24.99',
     tag: '38% OFF',
-    img: '/products/deal1.jpg',
+    img: 'best_deal_2.png',
   },
   {
     id: 2,
-    name: 'Starter Eco Kit',
+    name: 'Paper Cups',
     originalPrice: '$59.99',
-    salePrice:     '$42.00',
+    salePrice: '$42.00',
     tag: '30% OFF',
-    img: '/products/deal2.jpg',
+    img: 'best_deal_1.png',
   },
 ];
 
 const brands = [
-  { id: 1, name: 'EcoCraft',   logo: '🌱' },
-  { id: 2, name: 'GreenWare',  logo: '♻️' },
+  { id: 1, name: 'EcoCraft', logo: '🌱' },
+  { id: 2, name: 'GreenWare', logo: '♻️' },
   { id: 3, name: 'NaturePack', logo: '🍃' },
-  { id: 4, name: 'BioBowl',    logo: '🌾' },
-  { id: 5, name: 'PureLeaf',   logo: '🌿' },
+  { id: 4, name: 'BioBowl', logo: '🌾' },
+  { id: 5, name: 'PureLeaf', logo: '🌿' },
   { id: 6, name: 'EarthFirst', logo: '🌍' },
 ];
 
 const b2bFeatures = [
   {
-    icon: '🏪',
-    title: 'Visit Our Store',
-    desc: 'Browse our full catalog in-store and pick up your bulk orders same day.',
-    link: 'Visit the store',
+    icon: 'box.svg',
+    title: 'Products',
+    desc: 'Quality products of exactly the quality you want',
+    link: 'Visit the Facebook Store',
     href: '/shop',
   },
   {
-    icon: '📘',
-    title: 'Facebook Store',
-    desc: 'Follow us on Facebook for exclusive deals, new arrivals, and B2B specials.',
-    link: 'Visit the Facebook Store',
-    href: '#',
-  },
-  {
-    icon: '📞',
-    title: 'Reach Us Directly',
-    desc: 'Our B2B sales team is standing by Monday–Friday, 9am–6pm.',
+    icon: 'phone.svg',
+    title: 'Contact us',
+    desc: 'WhatsApp & Phone Feel Free to contact us',
     link: 'Contact',
     href: '/contact',
   },
+  {
+    icon: 'store.svg',
+    title: 'Visit the store',
+    desc: 'Visit our webstore or Facebook page',
+    link: 'Visit the store',
+    href: '#',
+  },
 ];
 
-// ── Reusable Product Card ────────────────────
-function ProductCard({ product }) {
-  return (
-    <article className={styles.card}>
-      <div className={styles.card__img_wrap}>
-        <div className={styles.card__img_placeholder}>
-          <span>📦</span>
-        </div>
-        {product.tag && (
-          <span className={styles.card__tag}>{product.tag}</span>
-        )}
-        <div className={styles.card__overlay}>
-          <button className={styles.card__wish} aria-label="Add to wishlist">♡</button>
-        </div>
-      </div>
-      <div className={styles.card__body}>
-        <p className={styles.card__name}>{product.name}</p>
-        <div className={styles.card__footer}>
-          <span className={styles.card__price}>{product.price}</span>
-          <button className={styles.card__add} aria-label="Add to cart">+</button>
-        </div>
-      </div>
-    </article>
-  );
-}
+
 
 // ── Deal Card ────────────────────────────────
 function DealCard({ deal }) {
   return (
     <article className={styles.deal_card}>
       <div className={styles.deal_card__img}>
-        <span>🛒</span>
-        <span className={styles.deal_card__tag}>{deal.tag}</span>
+        <img src={image(deal.img)} alt={deal.name} />
       </div>
       <div className={styles.deal_card__body}>
         <p className={styles.deal_card__name}>{deal.name}</p>
-        <div className={styles.deal_card__prices}>
-          <span className={styles.deal_card__original}>{deal.originalPrice}</span>
-          <span className={styles.deal_card__sale}>{deal.salePrice}</span>
+        <div className={styles.deal_card__card_bottom}>
+          <p className={styles.deal_card__description}>{deal.description || 'Discover our best deals on eco-friendly products.'}</p>
+          <button className={`btn-outline ${styles.deal_card__btn}`}>
+            Shop Now <span className={styles.arrow_icon}>→</span>
+          </button>
         </div>
-        <button className={`btn-outline ${styles.deal_card__btn}`}>
-          Shop Now <span className={styles.arrow_icon}>→</span>
-        </button>
       </div>
     </article>
   );
@@ -167,7 +142,7 @@ export default function Home() {
           {/* Right: product image placeholder */}
           <div className={styles.hero__visual}>
             <div className={styles.hero__product_img}>
-             <img src={image('hero-img.png')} alt='hero-img'/>
+              <img src={image('hero-img.png')} alt='hero-img' />
             </div>
             <div className={styles.hero__shadow} aria-hidden="true" />
           </div>
@@ -192,12 +167,21 @@ export default function Home() {
           </nav>
 
           {/* Featured grid */}
+          {/* Featured grid */}
           <div className={styles.product_grid}>
             {featuredProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard
+                key={p.id}
+                id={p.id}
+                category={p.category || 'Eco Products'}
+                name={p.name}
+                description={p.description || ''}
+                originalPrice={p.originalPrice || null}
+                price={parseFloat(p.price.replace('$', ''))}
+                currency="$"
+              />
             ))}
           </div>
-
           <div className={styles.center_btn}>
             <Link href="/shop" className="btn-outline">
               View All <span className={styles.arrow_icon}>→</span>
@@ -289,7 +273,9 @@ export default function Home() {
           <div className={styles.b2b__grid}>
             {b2bFeatures.map((f) => (
               <div key={f.icon} className={styles.b2b__card}>
-                <div className={styles.b2b__icon}>{f.icon}</div>
+                <div className={styles.b2b__icon}>
+                  <img src={image(f.icon)} alt={`${f.title} icon`} />
+                </div>
                 <div className={styles.b2b__card_body}>
                   <h3 className={styles.b2b__card_title}>{f.title}</h3>
                   <p className={styles.b2b__card_desc}>{f.desc}</p>

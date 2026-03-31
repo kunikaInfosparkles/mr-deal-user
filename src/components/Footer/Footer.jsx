@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import styles from './Footer.module.scss';
-import { Logo } from '../icon/icon';
+import { EmailIcon, FacebookIcon, InstaIcon, LinkedinIcon, LocationIcon, Logo, PhoneIcon } from '../icon/icon';
 
 export default function Footer() {
   return (
@@ -16,15 +16,15 @@ export default function Footer() {
           {/* Brand column */}
           <div className={styles.footer__brand}>
             <div className={styles.logo}>
-              <Logo/>
+              <Logo />
             </div>
             <p className={styles.footer__desc}>
               Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since the 1500s,
             </p>
             <div className={styles.footer__social}>
-              <a href="#" aria-label="Facebook" className={styles.social_icon}>f</a>
-              <a href="#" aria-label="Twitter" className={styles.social_icon}>t</a>
-              <a href="#" aria-label="Instagram" className={styles.social_icon}>in</a>
+              <a href="#" aria-label="Facebook" className={styles.social_icon}><FacebookIcon /></a>
+              <a href="#" aria-label="Instagram" className={styles.social_icon}><InstaIcon /></a>
+              <a href="#" aria-label="Twitter" className={styles.social_icon}><LinkedinIcon /></a>
             </div>
           </div>
 
@@ -53,15 +53,15 @@ export default function Footer() {
             <h4 className={styles.footer__heading}>Contact us</h4>
             <ul className={`${styles.footer__list} ${styles.footer__contact}`}>
               <li>
-                <span className={styles.contact_icon}>📍</span>
+                <span className={styles.contact_icon}><LocationIcon /></span>
                 123 Eco Street, Green City, Earth
               </li>
               <li>
-                <span className={styles.contact_icon}>📞</span>
+                <span className={styles.contact_icon}><PhoneIcon /></span>
                 +1 800 000 0000
               </li>
               <li>
-                <span className={styles.contact_icon}>✉</span>
+                <span className={styles.contact_icon}><EmailIcon /></span>
                 hello@mrdeal.com
               </li>
             </ul>

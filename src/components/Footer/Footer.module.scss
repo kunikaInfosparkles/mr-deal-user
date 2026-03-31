@@ -58,28 +58,17 @@
 
 .footer__social {
   display: flex;
-  gap: 10px;
+  gap: 16px;
 }
 
 .social_icon {
-  width: 36px;
   height: 36px;
-  border: 1px solid rgba($color-dark, 0.25);
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: $font-body;
-  font-size: 12px;
-  font-weight: $font-weight-semibold;
   color: $color-dark;
-  text-transform: lowercase;
   transition: border-color 0.2s, color 0.2s;
-
-  &:hover {
-    border-color: $color-primary;
-    color: $color-primary;
-  }
+  
 }
 
 // ── Logo ─────────────────────────────────────
